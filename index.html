@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificador de Votación</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f0f2f5;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            width: 300px;
+        }
+        h2 { text-align: center; color: #333; }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover { background-color: #0056b3; }
+        #resultado {
+            margin-top: 20px;
+            font-weight: bold;
+            text-align: center;
+            color: #d9534f; /* Rojo por defecto */
+        }
+        .puedeVotar { color: #5cb85c !important; } /* Verde si puede */
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>¿Puedes votar?</h2>
+    <form id="votoForm">
+        <input type="text" id="nombre" placeholder="Nombre" required>
+        <input type="number" id="edad" placeholder="Edad" required min="0">
+        <button type="submit">Verificar</button>
+    </form>
+    <div id="resultado"></div>
+</div>
+
+<script>
+    document.getElementById('votoForm').addEventListener('submit', function(event) {
+        // Evitamos que el formulario refresque la página
+        event.preventDefault();
+
+        // Obtenemos los valores de los inputs
+        const nombre = document.getElementById('nombre').value;
+        const edad = parseInt(document.getElementById('edad').value);
+        const divResultado = document.getElementById('resultado');
+
+        // Lógica de validación
+        if (edad >= 18) {
+            divResultado.textContent = `${nombre} puede votar.`;
+            divResultado.className = 'puedeVotar';
+        } else {
+            divResultado.textContent = `${nombre} no puede votar.`;
+            divResultado.className = '';
+        }
+    });
+</script>
+
+</body>
+</html>
